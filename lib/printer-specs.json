@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Generic 200 mm bed",
+        "x": 200,
+        "y": 200,
+        "z": 200
+    },
+    {
+        "name": "Creality Ender 3",
+        "x": 220,
+        "y": 220,
+        "z": 250
+    },
+    {
+        "name": "Large 300 mm bed",
+        "x": 300,
+        "y": 300,
+        "z": 400
+    },
+    {
+        "name": "Custom bed mini",
+        "x": 120,
+        "y": 120,
+        "z": 120
+    }
+]
