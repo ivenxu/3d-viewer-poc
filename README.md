@@ -75,7 +75,8 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 │   ├── 3d/                     # Three.js components
 │   │   ├── three-viewer.js
 │   │   ├── model-loader.js
-│   │   └── simple-y-ruler.js
+│   │   ├── bed-simulator.js
+│   │   └── printer-bed.js
 │   ├── ui/                     # shadcn/ui components
 │   └── file-upload.js
 ├── app/                        # Next.js App Router

@@ -5,7 +5,6 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Grid } from "@react-three/drei";
 import * as THREE from "three";
 import { ModelLoader } from "./model-loader";
-import { SimpleYAxisRuler } from "./simple-y-ruler";
 
 function Cube() {
   return (
@@ -54,14 +53,7 @@ export function ThreeViewer({ fileData, fileName, fileType, onDimensionsCalculat
         
         {/* THREE.AxesHelper - shows X (red), Y (green), Z (blue) at origin */}
         {fileData && <axesHelper args={[5]} />}
-        
-        {/* Simple Y-axis ruler with measurements */}
-        <SimpleYAxisRuler 
-          visible={!!fileData} 
-          height={8} 
-          tickSpacing={1} 
-        />
-        
+
         {/* Model or default cube */}
         {fileData ? (
           <ModelLoader 
