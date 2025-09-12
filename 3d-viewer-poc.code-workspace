@@ -1,0 +1,11 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "python.defaultInterpreter": "/home/iven/toys/3d-viewer-poc/backend/venv/bin/python",
+        "python.pythonPath": "/home/iven/toys/3d-viewer-poc/backend/venv/bin/python"
+    }
+}
