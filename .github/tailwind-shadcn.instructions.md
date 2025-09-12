@@ -1,82 +1,119 @@
----
-description: 'Conventions for TailwindCSS + shadcn/ui in a Next.js (App Router) project.'
-applyTo:
-  - '**/*.{ts,tsx,js,jsx,css,scss,mdx}'
-  - 'app/**/*'
-  - 'components/**/*'
----
+# Tailwind CSS + Shadcn/ui Instructions
 
-# TailwindCSS + shadcn/ui Instructions
+## Tailwind CSS Guidelines
 
-## Principles
-- Prefer **composition over customization**: use shadcn/ui primitives and extend via className variants (CVA) instead of bespoke components.
-- Keep **styling in Tailwind classes**, not inline styles, unless absolutely necessary.
-- Ensure **accessibility** (focus states, ARIA, labels) and **keyboard support** for interactive components.
+### Utility-First Approach
+- Use utility classes for styling instead of custom CSS
+- Compose complex components using utility classes
+- Use Tailwind's design system for consistent spacing, colors, and typography
 
-## Project Conventions
-- Use **Tailwind** for layout/spacing/typography; avoid custom CSS unless a utility can’t express it.
-- Co-locate component styles: `components/{Feature}/Component.tsx`.
-- Dark mode: use the project’s theme provider and apply `dark:` utilities; never hard-code colors.
-
-## shadcn/ui Usage
-- Always import from `@/components/ui/*` (scaffolded by shadcn).
-- When extending components, add a `variant` via **CVA** (class-variance-authority) instead of duplicating.
-- Keep components **unopinionated**: accept `className`, forward refs, and spread props.
-
-## Tailwind Patterns
-- Use **responsive** and **state** variants: `sm: md: lg: xl:` and `hover: focus-visible: aria-[expanded=true]:`.
-- Prefer **semantic spacing** (e.g., `gap-4`, `p-6`) and consistent radii (`rounded-2xl`) and shadows.
-- Typography: use CSS variables from the design system; avoid arbitrary hex colors.
-
-## Accessibility
-- All controls must have accessible names: `aria-label`, `aria-labelledby`, or visible labels.
-- Use `focus-visible` for focus rings. Never remove focus outlines without providing an alternative.
-- Ensure color contrast meets WCAG AA.
-
-## Theming
-- Use tokens (CSS vars) and the theme provider. Avoid hard-coded `text-gray-500` where tokens exist.
-- Support dark mode with `dark:` classes and test both themes.
-
-## Motion
-- Favor **subtle, purpose-driven** transitions. Respect `@media (prefers-reduced-motion: reduce)`.
-
-## Performance
-- Avoid unnecessary re-renders; memoize heavy children.
-- Don’t overuse long class strings; extract shared patterns to reusable components.
-- Load icons from `lucide-react`; tree-shake imports.
-
-## Testing
-- Snapshot critical UI states.
-- Use Testing Library queries by role/label for a11y correctness.
-
-## Anti-Patterns (Avoid)
-- Inline styles for layout/spacing.
-- Nesting shadcn components to hack spacing—compose with wrappers and `gap-*` instead.
-- Arbitrary negative margins when layout can be solved with grid/flex utilities.
-
-## Example (Button Variant with CVA)
-```tsx
-import { cva } from "class-variance-authority";
-import { cn } from "@/lib/utils";
-
-const buttonVariants = cva(
-  "inline-flex items-center justify-center rounded-2xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-      },
-      size: {
-        sm: "h-9 px-3",
-        md: "h-10 px-4",
-      },
-    },
-    defaultVariants: { variant: "default", size: "md" },
-  }
-);
-
-export function Button({ className, variant, size, ...props }) {
-  return <button className={cn(buttonVariants({ variant, size }), className)} {...props} />;
-}
+### Responsive Design
+```jsx
+// Mobile-first responsive design
+<div className="w-full md:w-1/2 lg:w-1/3">
+  {/* Content */}
+</div>
 ```
+
+### Color System
+- Use Tailwind's color palette consistently
+- Prefer semantic color names (e.g., `text-gray-900` instead of `text-black`)
+- Use CSS variables for custom colors when needed
+
+### Spacing and Layout
+- Use consistent spacing scale (4, 8, 12, 16, 24, 32, etc.)
+- Leverage Flexbox and Grid utilities
+- Use container classes for proper content width
+
+### Dark Mode Support
+```jsx
+<div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+  {/* Content */}
+</div>
+```
+
+## Shadcn/ui Component Guidelines
+
+### Component Usage
+- Use shadcn/ui components as base building blocks
+- Customize components using className prop for additional styling
+- Follow the component API documentation
+
+### Button Component
+```jsx
+import { Button } from "@/components/ui/button";
+
+<Button variant="default" size="md" onClick={handleClick}>
+  Click me
+</Button>
+```
+
+### Form Components
+```jsx
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+<div className="space-y-2">
+  <Label htmlFor="email">Email</Label>
+  <Input id="email" type="email" placeholder="Enter your email" />
+</div>
+```
+
+### Dialog/Modal Usage
+```jsx
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+<Dialog>
+  <DialogTrigger asChild>
+    <Button>Open Dialog</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Dialog Title</DialogTitle>
+      <DialogDescription>Dialog description</DialogDescription>
+    </DialogHeader>
+    {/* Dialog content */}
+  </DialogContent>
+</Dialog>
+```
+
+### Component Composition
+- Compose complex UI using multiple shadcn/ui components
+- Use consistent spacing and alignment
+- Follow accessibility guidelines provided by shadcn/ui
+
+## Styling Best Practices
+
+### Class Organization
+```jsx
+// Group classes logically: layout, spacing, colors, effects
+<div className={cn(
+  "flex items-center justify-between", // Layout
+  "p-4 mb-6", // Spacing
+  "bg-white border border-gray-200", // Colors
+  "rounded-lg shadow-sm", // Effects
+  "hover:shadow-md transition-shadow" // Interactions
+)}>
+```
+
+### Custom Utilities
+- Create custom utilities in `tailwind.config.js` for repeated patterns
+- Use `@apply` directive sparingly for complex component styles
+- Prefer utility classes over custom CSS
+
+### Performance
+- Use PurgeCSS configuration to remove unused styles
+- Optimize for production builds
+- Consider using Tailwind's JIT mode for development
+
+### Consistency
+- Use consistent naming patterns for custom classes
+- Follow the project's design system
+- Document custom utilities and patterns

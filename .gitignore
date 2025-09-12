@@ -1,41 +1,54 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Global project ignores - technology-agnostic files
+# Specific technology ignores are in their respective folders
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
+# OS generated files
 .DS_Store
-*.pem
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 
-# debug
+# Logs
+*.log
+logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+lerna-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
 
-# vercel
-.vercel
+# General temporary files
+*.tmp
+*.temp
+temp/
+tmp/
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+
+# Environment files (global)
+.env
+.env.backup
+
+# Documentation build artifacts
+docs/_build/
+
+# Next.js build artifacts (in case they end up at root level)
+.next/
+out/

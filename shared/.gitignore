@@ -1,0 +1,19 @@
+# Shared utilities and schemas
+
+# Compiled files
+*.pyc
+*.js.map
+
+# Build artifacts
+dist/
+build/
+
+# Package files
+*.tgz
+*.tar.gz
+
+# Generated documentation
+docs/
+
+# Temporary files
+*.tmp

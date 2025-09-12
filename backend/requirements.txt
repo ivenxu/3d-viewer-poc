@@ -1,0 +1,36 @@
+# Core FastAPI dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# Pydantic for data validation
+pydantic==2.5.0
+
+# 3D model processing libraries
+trimesh==4.0.5
+numpy==1.24.4
+scipy==1.11.4
+
+# CAD/mesh processing (optional, for advanced operations)
+# build123d==0.5.0  # Uncomment if using Build123d
+# pymeshlab==2023.12  # Uncomment if using MeshLab
+# open3d==0.18.0  # Alternative 3D processing library
+
+# File format support
+networkx==3.2  # Required by trimesh for graph operations
+pillow==10.1.0  # Image processing for textures
+rtree==1.1.0  # Spatial indexing for trimesh
+
+# Development and testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2  # For testing API endpoints
+
+# Optional: For more advanced NLP prompt processing
+# spacy==3.7.2
+# transformers==4.35.2
+# torch==2.1.1
+
+# Utility libraries
+python-dotenv==1.0.0  # Environment variable management
+aiofiles==23.2.1  # Async file operations
